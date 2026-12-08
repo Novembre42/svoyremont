@@ -18,13 +18,16 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Свой Ремонт", "url": "https://svoyremonthelp.ru", "inLanguage": "ru-RU"}</script>
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap">
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" tabindex="-1">
+<aside class="sidebar">
+  <div class="sidebar-head">
     <a class="logo" href="/">
       <svg class="logo-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="6" fill="var(--blue)"/><path d="M9.5 17.5 16 11.5l6.5 6" fill="none" stroke="var(--on-blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 16.5V22h9v-5.5" fill="none" stroke="var(--on-blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Свой Ремонт</span>
     </a>
-    <nav class="nav" aria-label="Основная навигация">
+    <label class="burger" for="nav-toggle" aria-label="Закрыть меню"><span></span><span></span><span></span></label>
+  </div>
+  <nav class="nav" aria-label="Основная навигация">
 <a href="/">Главная</a>
 <a href="/category/instrumenty/">Инструменты</a>
 <a href="/category/kalkulyatory/">Калькуляторы</a>
@@ -33,10 +36,19 @@
 <a href="/category/santekhnika/">Сантехника</a>
 <a href="/category/steny/">Стены</a>
 <a href="/about/">О сайте</a>
-    </nav>
+  </nav>
+  <div class="sidebar-foot">
+    <p><a href="/rss.xml">RSS</a></p>
+    <p><a href="/sitemap.xml">Sitemap</a></p>
+    <p class="copy">© 2026 Свой Ремонт</p>
   </div>
-</header>
-<main class="wrap">
+</aside>
+<div class="page">
+  <header class="topbar">
+    <label class="burger" for="nav-toggle" aria-label="Открыть меню"><span></span><span></span><span></span></label>
+    <a class="topbar-logo" href="/">Свой Ремонт</a>
+  </header>
+  <main class="wrap">
 <section class="hero">
   <div>
     <h1>Практичные инструкции и калькуляторы для самостоятельного ремонта</h1>
@@ -50,23 +62,23 @@
     <div class="stamp-row"><span class="stamp-key">Издание</span><span class="stamp-val">Свой Ремонт</span></div>
     <div class="stamp-row"><span class="stamp-key">Лист</span><span class="stamp-val">1</span></div>
     <div class="stamp-row"><span class="stamp-key">Масштаб</span><span class="stamp-val">1:1</span></div>
-    <div class="stamp-row"><span class="stamp-key">Материалов</span><span class="stamp-val">9</span></div>
+    <div class="stamp-row"><span class="stamp-key">Материалов</span><span class="stamp-val">12</span></div>
     <div class="stamp-row"><span class="stamp-key">Разделов</span><span class="stamp-val">6</span></div>
     <div class="stamp-row"><span class="stamp-key">Обновлено</span><span class="stamp-val">8 декабря 2026</span></div>
   </aside>
 </section>
-<div class="cards">
-<article class="card featured">
-  <div>
-    <h2><a href="/articles/chem-pokrast-derevo-v-kvartire/">Чем и как покрасить дерево в квартире: составы, грунт, расход и ошибки</a></h2>
-    <p>Как выбрать краску для деревянных поверхностей дома: алкидные, акриловые и масляные составы, изолирующий грунт под дуб и бук, порядок нанесения и расход на м².</p>
-  </div>
-  <div class="featured-side">
-    <p class="meta"><time datetime="2026-12-08">8 декабря 2026</time> <a class="chip" href="/category/otdelka/">Отделка</a> </p>
-    <a class="btn btn-primary" href="/articles/chem-pokrast-derevo-v-kvartire/">Открыть материал</a>
-  </div>
-</article>
+<section class="carousel-section">
+  <h2 class="section-title">Свежие материалы</h2>
+  <div class="carousel" id="fresh-carousel" tabindex="0" aria-label="Карусель свежих материалов">
 <article class="card">
+  <h2><a href="/articles/chem-pokrast-derevo-v-kvartire/">Чем и как покрасить дерево в квартире: составы, грунт, расход и ошибки</a></h2>
+  <p>Как выбрать краску для деревянных поверхностей дома: алкидные, акриловые и масляные составы, изолирующий грунт под дуб и бук, порядок нанесения и расход на м².</p>
+  <p class="meta"><time datetime="2026-12-08">8 декабря 2026</time> <a class="chip" href="/category/otdelka/">Отделка</a> </p>
+</article><article class="card">
+  <h2><a href="/articles/gidroizolyatsiya-vannoy-komnaty-pered-plitkoy-chto-realno-nuzhno/">Гидроизоляция ванной комнаты перед плиткой: что реально нужно</a></h2>
+  <p>Гидроизоляция в санузле — это не «весь пол и стены до потолка». Есть участки, без которых плитка потом отойдёт, а потолок у соседей пойдёт пятнами.</p>
+  <p class="meta"><time datetime="2026-12-08">8 декабря 2026</time> <a class="chip" href="/category/santekhnika/">Сантехника</a> </p>
+</article><article class="card">
   <h2><a href="/articles/kak-povesit-zerkalo-ili-polku-na-beton-bez-perforatora/">Как повесить зеркало или полку на бетон без перфоратора</a></h2>
   <p>Крепёж и инструмент подбирают не под зеркало, а под основание. Один и тот же дюбель в монолите и в газобетоне работает совершенно по-разному.</p>
   <p class="meta"><time datetime="2026-12-08">8 декабря 2026</time> <a class="chip" href="/category/instrumenty/">Инструменты</a> </p>
@@ -87,6 +99,14 @@
   <p>Онлайн-калькулятор: посчитайте количество ламината (шт. и упаковки) с запасом на подрезку и рулонов подложки для комнаты. Простой расчёт по размерам комнаты и планки.</p>
   <p class="meta"><time datetime="2026-12-08">8 декабря 2026</time> <a class="chip" href="/category/kalkulyatory/">Калькуляторы</a> <span class="badge">инструмент</span></p>
 </article><article class="card">
+  <h2><a href="/tools/kalkulyator-rashoda-oboev/">Калькулятор расхода обоев: рулоны на комнату с учётом раппора</a></h2>
+  <p>Онлайн-калькулятор обоев: считайте количество рулонов по размерам комнаты, ширине и длине рулона и раппору рисунка. Запас на подгонку включён.</p>
+  <p class="meta"><time datetime="2026-12-08">8 декабря 2026</time> <a class="chip" href="/category/kalkulyatory/">Калькуляторы</a> <span class="badge">инструмент</span></p>
+</article><article class="card">
+  <h2><a href="/tools/kalkulyator-rashoda-shtukaturki/">Калькулятор расхода штукатурной смеси: мешки и килограммы на стену</a></h2>
+  <p>Онлайн-калькулятор: посчитайте расход штукатурной смеси по размерам стен, толщине слоя и фасовке мешков. Учёт проёмов и запаса на потери.</p>
+  <p class="meta"><time datetime="2026-12-08">8 декабря 2026</time> <a class="chip" href="/category/kalkulyatory/">Калькуляторы</a> <span class="badge">инструмент</span></p>
+</article><article class="card">
   <h2><a href="/articles/shpaklevka-sten-svoimi-rukami/">Шпаклёвка стен своими руками: порядок работ, составы и типичные ошибки</a></h2>
   <p>Пошаговая технология шпаклёвки стен: подготовка, грунтовка, стартовый и финишный слои, шлифовка и когда без неё не обойтись. Инструменты, расход и частые ошибки новичков.</p>
   <p class="meta"><time datetime="2026-12-08">8 декабря 2026</time> <a class="chip" href="/category/steny/">Стены</a> </p>
@@ -99,7 +119,12 @@
   <p>Сравнение способов выравнивания пола: наливные смеси, фанера и ОСП по лагам, сухая засыпка, локальные ямы. Допуски, толщина слоёв, время сушки и подходящее основание для каждого метода.</p>
   <p class="meta"><time datetime="2026-12-08">8 декабря 2026</time> <a class="chip" href="/category/pol/">Пол</a> </p>
 </article>
-</div>
+  </div>
+  <div class="carousel-nav">
+    <button type="button" class="car-btn" data-car="-1" aria-label="Прокрутить карусель назад">←</button>
+    <button type="button" class="car-btn" data-car="1" aria-label="Прокрутить карусель вперёд">→</button>
+  </div>
+</section>
 <h2 class="section-title"><a href="/category/instrumenty/">Инструменты</a></h2><div class="cards"><article class="card">
   <h2><a href="/articles/kak-povesit-zerkalo-ili-polku-na-beton-bez-perforatora/">Как повесить зеркало или полку на бетон без перфоратора</a></h2>
   <p>Крепёж и инструмент подбирают не под зеркало, а под основание. Один и тот же дюбель в монолите и в газобетоне работает совершенно по-разному.</p>
@@ -111,6 +136,14 @@
 </article></div><h2 class="section-title"><a href="/category/kalkulyatory/">Калькуляторы</a></h2><div class="cards"><article class="card">
   <h2><a href="/tools/kalkulyator-rashoda-laminata/">Калькулятор расхода ламината и подложки</a></h2>
   <p>Онлайн-калькулятор: посчитайте количество ламината (шт. и упаковки) с запасом на подрезку и рулонов подложки для комнаты. Простой расчёт по размерам комнаты и планки.</p>
+  <p class="meta"><time datetime="2026-12-08">8 декабря 2026</time> <a class="chip" href="/category/kalkulyatory/">Калькуляторы</a> <span class="badge">инструмент</span></p>
+</article><article class="card">
+  <h2><a href="/tools/kalkulyator-rashoda-oboev/">Калькулятор расхода обоев: рулоны на комнату с учётом раппора</a></h2>
+  <p>Онлайн-калькулятор обоев: считайте количество рулонов по размерам комнаты, ширине и длине рулона и раппору рисунка. Запас на подгонку включён.</p>
+  <p class="meta"><time datetime="2026-12-08">8 декабря 2026</time> <a class="chip" href="/category/kalkulyatory/">Калькуляторы</a> <span class="badge">инструмент</span></p>
+</article><article class="card">
+  <h2><a href="/tools/kalkulyator-rashoda-shtukaturki/">Калькулятор расхода штукатурной смеси: мешки и килограммы на стену</a></h2>
+  <p>Онлайн-калькулятор: посчитайте расход штукатурной смеси по размерам стен, толщине слоя и фасовке мешков. Учёт проёмов и запаса на потери.</p>
   <p class="meta"><time datetime="2026-12-08">8 декабря 2026</time> <a class="chip" href="/category/kalkulyatory/">Калькуляторы</a> <span class="badge">инструмент</span></p>
 </article></div><h2 class="section-title"><a href="/category/otdelka/">Отделка</a></h2><div class="cards"><article class="card">
   <h2><a href="/articles/chem-pokrast-derevo-v-kvartire/">Чем и как покрасить дерево в квартире: составы, грунт, расход и ошибки</a></h2>
@@ -129,6 +162,10 @@
   <p>Сравнение способов выравнивания пола: наливные смеси, фанера и ОСП по лагам, сухая засыпка, локальные ямы. Допуски, толщина слоёв, время сушки и подходящее основание для каждого метода.</p>
   <p class="meta"><time datetime="2026-12-08">8 декабря 2026</time> <a class="chip" href="/category/pol/">Пол</a> </p>
 </article></div><h2 class="section-title"><a href="/category/santekhnika/">Сантехника</a></h2><div class="cards"><article class="card">
+  <h2><a href="/articles/gidroizolyatsiya-vannoy-komnaty-pered-plitkoy-chto-realno-nuzhno/">Гидроизоляция ванной комнаты перед плиткой: что реально нужно</a></h2>
+  <p>Гидроизоляция в санузле — это не «весь пол и стены до потолка». Есть участки, без которых плитка потом отойдёт, а потолок у соседей пойдёт пятнами.</p>
+  <p class="meta"><time datetime="2026-12-08">8 декабря 2026</time> <a class="chip" href="/category/santekhnika/">Сантехника</a> </p>
+</article><article class="card">
   <h2><a href="/articles/kakoy-germetik-vybrat-dlya-vannoy-silikon-akril-ili-zhidkie-gvozdi/">Какой герметик выбрать для ванной: силикон, акрил или «жидкие гвозди»</a></h2>
   <p>Главная путаница при покупке в том, что силикон, акрил и «жидкие гвозди» решают разные задачи. Силикон — эластичный шовный герметик для мест, где постоянно есть вода.</p>
   <p class="meta"><time datetime="2026-12-08">8 декабря 2026</time> <a class="chip" href="/category/santekhnika/">Сантехника</a> </p>
@@ -137,13 +174,14 @@
   <p>Пошаговая технология шпаклёвки стен: подготовка, грунтовка, стартовый и финишный слои, шлифовка и когда без неё не обойтись. Инструменты, расход и частые ошибки новичков.</p>
   <p class="meta"><time datetime="2026-12-08">8 декабря 2026</time> <a class="chip" href="/category/steny/">Стены</a> </p>
 </article></div>
-</main>
-<footer class="site-footer">
-  <div class="wrap">
-    <p>© 2026 Свой Ремонт. Материалы носят информационный характер; перед работами с электричеством, газом и несущими конструкциями проверяйте нормы и при необходимости обращайтесь к специалистам.</p>
-    <p><a href="/rss.xml">RSS</a> · <a href="/sitemap.xml">Sitemap</a></p>
-  </div>
-</footer>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Свой Ремонт. Материалы носят информационный характер; перед работами с электричеством, газом и несущими конструкциями проверяйте нормы и при необходимости обращайтесь к специалистам.</p>
+      <p><a href="/rss.xml">RSS</a> · <a href="/sitemap.xml">Sitemap</a></p>
+    </div>
+  </footer>
+</div>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -157,5 +195,5 @@
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114955740 style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
-</body>
+<script src="/js/layout.js"></script></body>
 </html>

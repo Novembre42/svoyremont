@@ -18,13 +18,16 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://svoyremonthelp.ru/"}, {"@type": "ListItem", "position": 2, "name": "Сантехника", "item": "https://svoyremonthelp.ru/category/santekhnika/"}]}</script>
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap">
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" tabindex="-1">
+<aside class="sidebar">
+  <div class="sidebar-head">
     <a class="logo" href="/">
       <svg class="logo-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="6" fill="var(--blue)"/><path d="M9.5 17.5 16 11.5l6.5 6" fill="none" stroke="var(--on-blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 16.5V22h9v-5.5" fill="none" stroke="var(--on-blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Свой Ремонт</span>
     </a>
-    <nav class="nav" aria-label="Основная навигация">
+    <label class="burger" for="nav-toggle" aria-label="Закрыть меню"><span></span><span></span><span></span></label>
+  </div>
+  <nav class="nav" aria-label="Основная навигация">
 <a href="/">Главная</a>
 <a href="/category/instrumenty/">Инструменты</a>
 <a href="/category/kalkulyatory/">Калькуляторы</a>
@@ -33,26 +36,40 @@
 <a href="/category/santekhnika/">Сантехника</a>
 <a href="/category/steny/">Стены</a>
 <a href="/about/">О сайте</a>
-    </nav>
+  </nav>
+  <div class="sidebar-foot">
+    <p><a href="/rss.xml">RSS</a></p>
+    <p><a href="/sitemap.xml">Sitemap</a></p>
+    <p class="copy">© 2026 Свой Ремонт</p>
   </div>
-</header>
-<main class="wrap">
+</aside>
+<div class="page">
+  <header class="topbar">
+    <label class="burger" for="nav-toggle" aria-label="Открыть меню"><span></span><span></span><span></span></label>
+    <a class="topbar-logo" href="/">Свой Ремонт</a>
+  </header>
+  <main class="wrap">
 <h1>Сантехника</h1>
-<p class="meta">Материалов в разделе: 1</p>
+<p class="meta">Материалов в разделе: 2</p>
 <div class="cards">
 <article class="card">
+  <h2><a href="/articles/gidroizolyatsiya-vannoy-komnaty-pered-plitkoy-chto-realno-nuzhno/">Гидроизоляция ванной комнаты перед плиткой: что реально нужно</a></h2>
+  <p>Гидроизоляция в санузле — это не «весь пол и стены до потолка». Есть участки, без которых плитка потом отойдёт, а потолок у соседей пойдёт пятнами.</p>
+  <p class="meta"><time datetime="2026-12-08">8 декабря 2026</time> <a class="chip" href="/category/santekhnika/">Сантехника</a> </p>
+</article><article class="card">
   <h2><a href="/articles/kakoy-germetik-vybrat-dlya-vannoy-silikon-akril-ili-zhidkie-gvozdi/">Какой герметик выбрать для ванной: силикон, акрил или «жидкие гвозди»</a></h2>
   <p>Главная путаница при покупке в том, что силикон, акрил и «жидкие гвозди» решают разные задачи. Силикон — эластичный шовный герметик для мест, где постоянно есть вода.</p>
   <p class="meta"><time datetime="2026-12-08">8 декабря 2026</time> <a class="chip" href="/category/santekhnika/">Сантехника</a> </p>
 </article>
 </div>
-</main>
-<footer class="site-footer">
-  <div class="wrap">
-    <p>© 2026 Свой Ремонт. Материалы носят информационный характер; перед работами с электричеством, газом и несущими конструкциями проверяйте нормы и при необходимости обращайтесь к специалистам.</p>
-    <p><a href="/rss.xml">RSS</a> · <a href="/sitemap.xml">Sitemap</a></p>
-  </div>
-</footer>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Свой Ремонт. Материалы носят информационный характер; перед работами с электричеством, газом и несущими конструкциями проверяйте нормы и при необходимости обращайтесь к специалистам.</p>
+      <p><a href="/rss.xml">RSS</a> · <a href="/sitemap.xml">Sitemap</a></p>
+    </div>
+  </footer>
+</div>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -66,5 +83,5 @@
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114955740 style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
-</body>
+<script src="/js/layout.js"></script></body>
 </html>
