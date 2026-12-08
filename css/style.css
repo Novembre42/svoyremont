@@ -79,7 +79,6 @@ h1, h2, h3, .logo, .stamp-val, .btn { font-family: "Oswald", "Golos Text", Arial
 .nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; padding: 7px 10px; border-bottom: 2px solid transparent; }
 .nav a:hover { color: var(--ink); border-bottom-color: var(--signal); }
 
-.nav-toggle { position: absolute; opacity: 0; pointer-events: none; width: 44px; height: 44px; }
 .sidebar {
   position: fixed; top: 0; left: 0; bottom: 0; width: 264px; z-index: 60;
   display: flex; flex-direction: column; gap: 22px;
@@ -87,6 +86,7 @@ h1, h2, h3, .logo, .stamp-val, .btn { font-family: "Oswald", "Golos Text", Arial
   background: var(--card);
   border-right: 1px solid var(--line);
   overflow-y: auto;
+  transition: transform 0.28s ease, visibility 0s linear 0.28s;
 }
 .sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .sidebar .nav { flex-direction: column; margin: 0; gap: 2px; }
@@ -226,15 +226,16 @@ h2.section-title a:hover { color: var(--blue); }
 .site-footer p { margin: 0; max-width: 78ch; }
 
 /* ---------- адаптив ---------- */
+.nav-overlay { display: none; }
 @media (max-width: 900px) {
-  .sidebar { transform: translateX(-103%); transition: transform 0.22s ease; box-shadow: 0 0 40px rgba(0, 0, 0, 0.35); }
-  .nav-toggle:checked ~ .sidebar { transform: none; }
-  .nav-toggle:checked ~ .page::before { content: ""; position: fixed; inset: 0; background: rgba(8, 12, 18, 0.5); z-index: 55; }
+  .sidebar { transform: translateX(-103%); visibility: hidden; box-shadow: 0 0 40px rgba(0, 0, 0, 0.35); }
+  body.nav-open .sidebar { transform: none; visibility: visible; transition: transform 0.28s ease, visibility 0s; }
+  body.nav-open .nav-overlay { display: block; position: fixed; inset: 0; background: rgba(8, 12, 18, 0.5); z-index: 55; }
+  body.nav-open { overflow: hidden; }
   .page { margin-left: 0; }
   .topbar { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 50; padding: 10px 16px; background: var(--header-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   .topbar-logo { font-family: "Oswald", sans-serif; font-weight: 600; font-size: 1.05rem; letter-spacing: 0.02em; color: var(--ink); text-decoration: none; }
   .burger { display: flex; }
-  .sidebar-head .burger { display: none; }
   .hero { padding: 28px 22px; }
   .card.featured { grid-template-columns: 1fr; }
   .card.featured .featured-side { border-left: 0; padding-left: 0; border-top: 1px dashed var(--line); padding-top: 14px; }
@@ -244,17 +245,23 @@ h2.section-title a:hover { color: var(--blue); }
   .calc input, .calc select { max-width: 100%; }
 }
 /* ---------- сворачиваемая панель и уведомление cookie ---------- */
-.sidebar, .page { transition: transform 0.22s ease, margin-left 0.22s ease; }
-body.nav-collapsed .sidebar { transform: translateX(-103%); }
-body.nav-collapsed .page { margin-left: 0; }
-.collapse-btn { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--muted); cursor: pointer; }
-.collapse-btn:hover { color: var(--blue); border-color: var(--blue); }
-.open-sidebar { display: none; position: fixed; top: 14px; left: 14px; z-index: 70; width: 42px; height: 42px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18); }
-.open-sidebar:hover { color: var(--blue); border-color: var(--blue); }
-body.nav-collapsed .open-sidebar { display: flex; }
+.page { transition: margin-left 0.28s ease; }
+@media (min-width: 901px) {
+  body:not(.nav-collapsed) .sidebar { visibility: visible; transition: transform 0.28s ease, visibility 0s; }
+  body.nav-collapsed .sidebar { transform: translateX(-103%); visibility: hidden; pointer-events: none; }
+  body.nav-collapsed .page { margin-left: 0; }
+  body.nav-collapsed .nav-overlay { display: none; }
+}
+/* Единая постоянная кнопка-переключатель вне панели: видна всегда (десктоп),
+   её положение следует за раскладкой, иконка переключается состоянием. */
+.sidebar-toggle { position: fixed; top: 10px; left: calc(264px + 8px); z-index: 70; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18); transition: left 0.28s ease, color 0.15s ease, border-color 0.15s ease; }
+.sidebar-toggle:hover { color: var(--blue); border-color: var(--blue); }
+.sidebar-toggle .toggle-icon-open { display: none; }
+body.nav-collapsed .sidebar-toggle { left: 10px; }
+body.nav-collapsed .sidebar-toggle .toggle-icon-close { display: none; }
+body.nav-collapsed .sidebar-toggle .toggle-icon-open { display: block; }
 @media (max-width: 900px) {
-  .open-sidebar { display: none !important; }
-  .collapse-btn { display: none; }
+  .sidebar-toggle { display: none !important; }
 }
 .cookie-bar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 90; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; box-shadow: 0 10px 34px rgba(0, 0, 0, 0.28); font-size: 0.88rem; }
 .cookie-bar[hidden] { display: none; }

@@ -1,4 +1,5 @@
-/* Мелкая интерактивность: карусель и закрытие мобильного меню. Без зависимостей. */
+/* Мелкая интерактивность: карусель, боковая панель (десктоп-сворачивание и
+   мобильное выезжающее меню), cookie-уведомление. Без зависимостей. */
 (function () {
   "use strict";
 
@@ -16,35 +17,113 @@
     }
   }
 
-  // Мобильное меню: клик по ссылке закрывает выезжающую панель.
-  var toggle = document.getElementById("nav-toggle");
-  if (toggle) {
-    var links = document.querySelectorAll(".sidebar .nav a");
-    for (var j = 0; j < links.length; j++) {
-      links[j].addEventListener("click", function () { toggle.checked = false; });
+  // ---------- боковая панель ----------
+  // Два независимых режима:
+  //  - десктоп (>900px): сворачивание за экран, состояние в localStorage;
+  //  - мобильные (<=900px): выезжающее меню поверх контента (nav-open).
+  var body = document.body;
+  var sidebar = document.getElementById("site-sidebar");
+  var overlay = document.getElementById("nav-overlay");
+  var toggleBtn = document.getElementById("sidebar-toggle"); // постоянная кнопка вне панели
+  var navOpenBtn = document.getElementById("nav-open");   // бургер в топбаре (мобильные)
+  var navCloseBtn = document.getElementById("nav-close"); // крестик в шапке панели (мобильные)
+  var mqMobile = window.matchMedia("(max-width: 900px)");
+
+  function store(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+
+  function syncCollapseAria() {
+    var collapsed = body.classList.contains("nav-collapsed");
+    if (toggleBtn) {
+      toggleBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      var label = collapsed ? "Показать боковую панель" : "Скрыть боковую панель";
+      toggleBtn.setAttribute("aria-label", label);
+      toggleBtn.setAttribute("title", label);
+    }
+    // Скрытая панель не должна попадать под фокус: visibility: hidden в CSS
+    // уже исключает её из tab-порядка; подстрахуемся, если браузер старый.
+    if (sidebar) {
+      if (collapsed && !mqMobile.matches) sidebar.setAttribute("inert", "");
+      else sidebar.removeAttribute("inert");
     }
   }
 
-  // Сворачиваемая боковая панель на десктопе (состояние помним в localStorage).
-  var body = document.body;
-  var savedNav = null;
-  try { savedNav = localStorage.getItem("navCollapsed"); } catch (e) {}
-  if (savedNav === "1" && window.matchMedia("(min-width: 901px)").matches) {
-    body.classList.add("nav-collapsed");
+  function setCollapsed(collapsed, persist) {
+    body.classList.toggle("nav-collapsed", collapsed);
+    if (persist) store("navCollapsed", collapsed ? "1" : "0");
+    syncCollapseAria();
   }
-  var collapseBtn = document.getElementById("collapse-sidebar");
-  if (collapseBtn) {
-    collapseBtn.addEventListener("click", function () {
-      body.classList.add("nav-collapsed");
-      try { localStorage.setItem("navCollapsed", "1"); } catch (e) {}
+
+  // Единое состояние sidebarOpen: одна кнопка переключает true/false.
+  // Кнопка вне панели и видна в обоих состояниях, фокус не теряется.
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", function () {
+      setCollapsed(!body.classList.contains("nav-collapsed"), true);
     });
   }
-  var openBtn = document.getElementById("open-sidebar");
-  if (openBtn) {
-    openBtn.addEventListener("click", function () {
-      body.classList.remove("nav-collapsed");
-      try { localStorage.setItem("navCollapsed", "0"); } catch (e) {}
+
+  // Мобильное выезжающее меню.
+  var lastMobileTrigger = null;
+
+  function setMobileOpen(open, restoreFocus) {
+    body.classList.toggle("nav-open", open);
+    if (overlay) overlay.hidden = !open;
+    if (navOpenBtn) navOpenBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (sidebar && mqMobile.matches) {
+      if (open) sidebar.removeAttribute("inert");
+      else sidebar.setAttribute("inert", "");
+    }
+    if (open && navCloseBtn) navCloseBtn.focus();
+    else if (!open && restoreFocus && lastMobileTrigger) { lastMobileTrigger.focus(); lastMobileTrigger = null; }
+  }
+
+  if (navOpenBtn) {
+    navOpenBtn.addEventListener("click", function () {
+      lastMobileTrigger = navOpenBtn;
+      setMobileOpen(true, false);
     });
+  }
+  if (navCloseBtn) {
+    navCloseBtn.addEventListener("click", function () { setMobileOpen(false, true); });
+  }
+  if (overlay) {
+    overlay.addEventListener("click", function () { setMobileOpen(false, true); });
+  }
+  // Клик по ссылке в меню закрывает выезжающую панель.
+  var navLinks = document.querySelectorAll(".sidebar .nav a");
+  for (var j = 0; j < navLinks.length; j++) {
+    navLinks[j].addEventListener("click", function () {
+      if (body.classList.contains("nav-open")) setMobileOpen(false, false);
+    });
+  }
+  // Escape закрывает мобильное меню.
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "Escape" || e.key === "Esc") && body.classList.contains("nav-open")) {
+      setMobileOpen(false, true);
+    }
+  });
+
+  // Смена брейкпоинта: мобильное меню не переносим в десктоп-состояние и
+  // наоборот; синхронизируем aria/inert.
+  function onBreakpoint() {
+    if (mqMobile.matches) {
+      body.classList.remove("nav-collapsed"); // состояние десктопа на мобильных не применяется
+      setMobileOpen(false, false);
+    } else {
+      body.classList.remove("nav-open");
+      if (overlay) overlay.hidden = true;
+      if (navOpenBtn) navOpenBtn.setAttribute("aria-expanded", "false");
+    }
+    syncCollapseAria();
+  }
+  if (mqMobile.addEventListener) mqMobile.addEventListener("change", onBreakpoint);
+  else if (mqMobile.addListener) mqMobile.addListener(onBreakpoint);
+
+  // Начальное состояние: класс nav-collapsed уже выставлен инлайн-скриптом
+  // в <body> до отрисовки (без скачка); синхронизируем aria/inert.
+  syncCollapseAria();
+  if (mqMobile.matches) {
+    body.classList.remove("nav-collapsed");
+    setMobileOpen(false, false);
   }
 
   // Уведомление о cookie (требование оферты РСЯ п. 3.7.11.2): показываем один раз.

@@ -21,15 +21,14 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://svoyremonthelp.ru/"}, {"@type": "ListItem", "position": 2, "name": "Стены", "item": "https://svoyremonthelp.ru/category/steny/"}]}</script>
 </head>
 <body>
-<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" tabindex="-1">
-<aside class="sidebar">
+<script>(function(){try{if(localStorage.getItem("navCollapsed")==="1"&&matchMedia("(min-width: 901px)").matches)document.body.classList.add("nav-collapsed");}catch(e){}})();</script>
+<aside class="sidebar" id="site-sidebar">
   <div class="sidebar-head">
     <a class="logo" href="/">
       <svg class="logo-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="6" fill="var(--blue)"/><path d="M9.5 17.5 16 11.5l6.5 6" fill="none" stroke="var(--on-blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 16.5V22h9v-5.5" fill="none" stroke="var(--on-blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Свой Ремонт</span>
     </a>
-    <label class="burger" for="nav-toggle" aria-label="Закрыть меню"><span></span><span></span><span></span></label>
-    <button type="button" class="collapse-btn" id="collapse-sidebar" aria-label="Скрыть боковую панель"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="burger" id="nav-close" aria-label="Закрыть меню" aria-controls="site-sidebar"><span></span><span></span><span></span></button>
   </div>
   <nav class="nav" aria-label="Основная навигация">
 <a href="/">Главная</a>
@@ -48,9 +47,10 @@
     <p class="copy">© 2026 Свой Ремонт</p>
   </div>
 </aside>
+<div class="nav-overlay" id="nav-overlay" hidden></div>
 <div class="page">
   <header class="topbar">
-    <label class="burger" for="nav-toggle" aria-label="Открыть меню"><span></span><span></span><span></span></label>
+    <button type="button" class="burger" id="nav-open" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-sidebar"><span></span><span></span><span></span></button>
     <a class="topbar-logo" href="/">Свой Ремонт</a>
   </header>
   <main class="wrap">
@@ -73,7 +73,7 @@
     </div>
   </footer>
 </div>
-<button type="button" class="open-sidebar" id="open-sidebar" aria-label="Показать боковую панель"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="sidebar-toggle" id="sidebar-toggle" title="Скрыть боковую панель" aria-label="Скрыть боковую панель" aria-expanded="true" aria-controls="site-sidebar"><svg class="toggle-icon toggle-icon-close" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.25 2.75v10.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11.25 6.5 9.25 8l2 1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="toggle-icon toggle-icon-open" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.25 2.75v10.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.25 6.5 11.25 8l-2 1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div class="cookie-bar" id="cookie-bar" hidden>
   <p>Сайт использует файлы cookie и системы измерения (Яндекс Метрика, рекламные технологии Яндекса), чтобы понимать, чем полезны материалы. Подробнее — в политике конфиденциальности.</p>
   <a href="/privacy/">Политика конфиденциальности</a>
