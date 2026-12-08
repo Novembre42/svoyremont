@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор расхода ламината и подложки</title>
+<meta name="description" content="Онлайн-калькулятор: посчитайте количество ламината (шт. и упаковки) с запасом на подрезку и рулонов подложки для комнаты. Простой расчёт по размерам комнаты и планки.">
+<link rel="canonical" href="https://svoyremont.ru/tools/kalkulyator-rashoda-laminata/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Свой Ремонт">
+<meta property="og:title" content="Калькулятор расхода ламината и подложки">
+<meta property="og:description" content="Онлайн-калькулятор: посчитайте количество ламината (шт. и упаковки) с запасом на подрезку и рулонов подложки для комнаты. Простой расчёт по размерам комнаты и планки.">
+<meta property="og:url" content="https://svoyremont.ru/tools/kalkulyator-rashoda-laminata/">
+
+<link rel="stylesheet" href="/css/style.css">
+<link rel="alternate" type="application/rss+xml" title="Свой Ремонт" href="/rss.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Калькулятор расхода ламината и подложки", "description": "Онлайн-калькулятор: посчитайте количество ламината (шт. и упаковки) с запасом на подрезку и рулонов подложки для комнаты. Простой расчёт по размерам комнаты и планки.", "datePublished": "2026-12-08", "dateModified": "", "author": {"@type": "Organization", "name": "Редакция «Свой Ремонт»"}, "inLanguage": "ru-RU", "mainEntityOfPage": "https://svoyremont.ru/tools/kalkulyator-rashoda-laminata/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://svoyremont.ru/"}, {"@type": "ListItem", "position": 2, "name": "Калькуляторы", "item": "https://svoyremont.ru/category/kalkulyatory/"}, {"@type": "ListItem", "position": 3, "name": "Калькулятор расхода ламината и подложки", "item": "https://svoyremont.ru/tools/kalkulyator-rashoda-laminata/"}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/">Свой Ремонт</a>
+    <nav class="nav" aria-label="Основная навигация">
+<a href="/">Главная</a>
+<a href="/category/instrumenty/">Инструменты</a>
+<a href="/category/kalkulyatory/">Калькуляторы</a>
+<a href="/category/otdelka/">Отделка</a>
+<a href="/category/pol/">Пол</a>
+<a href="/category/santekhnika/">Сантехника</a>
+<a href="/category/steny/">Стены</a>
+<a href="/about/">О сайте</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a> → <a href="/category/kalkulyatory/">Калькуляторы</a> → <span>Калькулятор расхода ламината и подложки</span></nav>
+<article class="post">
+  <h1>Калькулятор расхода ламината и подложки</h1>
+  <p class="meta">Опубликовано: 8 декабря 2026 · Редакция «Свой Ремонт»</p>
+  <div class="content">
+<p class="meta-note">Инструмент считает расход по размерам комнаты и планки. Результат — справочный: перед покупкой сверяйте параметры упаковки в магазине.</p>
+
+<h2>Как пользоваться</h2>
+<ol>
+<li>Измерьте длину и ширину комнаты (если комната сложной формы — разбейте на прямоугольники и сложите площади).</li>
+<li>Возьмите размеры планки из упаковки (длина и ширина в миллиметрах) и количество планок в упаковке.</li>
+<li>Выберите запас на подрезку: 5–7% при прямой укладке, 10% при сложной планировке, 12–15% при диагональной.</li>
+<li>Нажмите «Рассчитать».</li>
+</ol>
+<div class="calc" id="laminate-calc">
+  <form id="laminate-form" onsubmit="return false;">
+    <label for="calc-length">Длина комнаты, м</label>
+    <input type="number" id="calc-length" step="0.01" min="0.5" max="100" placeholder="например, 4.2" required>
+
+    <label for="calc-width">Ширина комнаты, м</label>
+    <input type="number" id="calc-width" step="0.01" min="0.5" max="100" placeholder="например, 3.5" required>
+
+    <label for="calc-plank-length">Длина планки, мм</label>
+    <input type="number" id="calc-plank-length" step="1" min="100" max="3000" placeholder="например, 1290" required>
+
+    <label for="calc-plank-width">Ширина планки, мм</label>
+    <input type="number" id="calc-plank-width" step="1" min="80" max="500" placeholder="например, 193" required>
+
+    <label for="calc-per-pack">Планок в упаковке, шт.</label>
+    <input type="number" id="calc-per-pack" step="1" min="1" max="50" placeholder="например, 8" required>
+
+    <label for="calc-waste">Запас на подрезку, %</label>
+    <input type="number" id="calc-waste" step="1" min="0" max="30" value="7" required>
+
+    <label for="calc-roll-length">Длина рулона подложки, м (необязательно)</label>
+    <input type="number" id="calc-roll-length" step="0.1" min="0" placeholder="например, 15">
+
+    <label for="calc-roll-width">Ширина рулона подложки, м (необязательно)</label>
+    <input type="number" id="calc-roll-width" step="0.1" min="0" placeholder="например, 1.5">
+
+    <button type="submit">Рассчитать</button>
+  </form>
+  <div class="calc-result" id="laminate-result" role="status" aria-live="polite">
+    Заполните поля и нажмите «Рассчитать».
+  </div>
+</div>
+
+<h2>Что ещё учитывать при покупке</h2>
+<ul>
+<li><strong>Одна партия.</strong> Все упаковки должны быть из одной партии (номер на упаковке) — иначе оттенок может отличаться.</li>
+<li><strong>Запас на ремонт.</strong> Даже если калькулятор показал точное число, оставьте 1–2 планки «в тайник» на будущий ремонт.</li>
+<li><strong>Подложка.</strong> Для тёплого пола выбирайте подложку с низким тепловым сопротивлением (thin, high-density); для обычных полов — от 2 до 4 мм.</li>
+<li><strong>Пороги и стыки.</strong> Не забудьте комплектующие: порожки, стыковочные профили, демонтовые планки.</li>
+</ul>
+<p>Связанные материалы: <a href="/articles/vybrat-laminate-dlya-kvartiry/">как выбрать ламинат</a> и <a href="/articles/vyrovnyat-pol/">выравнивание основания перед укладкой</a>.</p>
+<script src="/js/laminate-calculator.js"></script>
+  </div>
+  <p class="tags">Теги: <span>ламинат</span> · <span>калькулятор</span> · <span>расход материалов</span> · <span>подложка</span></p>
+  <h2>Читайте также</h2><ul class="related"><li><a href="/articles/vybrat-laminate-dlya-kvartiry/">Как выбрать ламинат для квартиры: класс, толщина, замок и запас на подрезку</a></li></ul>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Свой Ремонт. Материалы носят информационный характер; перед работами с электричеством, газом и несущими конструкциями проверяйте нормы и при необходимости обращайтесь к специалистам.</p>
+    <p><a href="/rss.xml">RSS</a> · <a href="/sitemap.xml">Sitemap</a></p>
+  </div>
+</footer>
+</body>
+</html>
