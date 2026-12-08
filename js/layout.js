@@ -24,21 +24,26 @@
   var body = document.body;
   var sidebar = document.getElementById("site-sidebar");
   var overlay = document.getElementById("nav-overlay");
-  var toggleBtn = document.getElementById("sidebar-toggle"); // постоянная кнопка вне панели
+  var toggleBtn = document.getElementById("sidebar-toggle");   // возврат у левого края при свёрнутой панели
+  var collapseBtn = document.getElementById("sidebar-collapse"); // сворачивание в шапке панели (десктоп)
   var navOpenBtn = document.getElementById("nav-open");   // бургер в топбаре (мобильные)
   var navCloseBtn = document.getElementById("nav-close"); // крестик в шапке панели (мобильные)
   var mqMobile = window.matchMedia("(max-width: 900px)");
 
   function store(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
 
+  function setBtnAria(btn, collapsed, openLabel, closeLabel) {
+    if (!btn) return;
+    btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    var label = collapsed ? openLabel : closeLabel;
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("title", label);
+  }
+
   function syncCollapseAria() {
     var collapsed = body.classList.contains("nav-collapsed");
-    if (toggleBtn) {
-      toggleBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
-      var label = collapsed ? "Показать боковую панель" : "Скрыть боковую панель";
-      toggleBtn.setAttribute("aria-label", label);
-      toggleBtn.setAttribute("title", label);
-    }
+    setBtnAria(toggleBtn, collapsed, "Показать боковую панель", "Скрыть боковую панель");
+    setBtnAria(collapseBtn, collapsed, "Показать боковую панель", "Скрыть боковую панель");
     // Скрытая панель не должна попадать под фокус: visibility: hidden в CSS
     // уже исключает её из tab-порядка; подстрахуемся, если браузер старый.
     if (sidebar) {
@@ -53,11 +58,18 @@
     syncCollapseAria();
   }
 
-  // Единое состояние sidebarOpen: одна кнопка переключает true/false.
-  // Кнопка вне панели и видна в обоих состояниях, фокус не теряется.
+  // Одно состояние sidebarOpen для обеих кнопок: сворачивание — в шапке панели,
+  // возврат — фиксированная кнопка у левого края. Фокус уходит на видимую кнопку.
+  if (collapseBtn) {
+    collapseBtn.addEventListener("click", function () {
+      setCollapsed(true, true);
+      if (toggleBtn) toggleBtn.focus();
+    });
+  }
   if (toggleBtn) {
     toggleBtn.addEventListener("click", function () {
-      setCollapsed(!body.classList.contains("nav-collapsed"), true);
+      setCollapsed(false, true);
+      if (collapseBtn) collapseBtn.focus();
     });
   }
 
