@@ -118,10 +118,6 @@ h1, h2, h3, .logo, .stamp-val, .btn { font-family: "Oswald", "Golos Text", Arial
   position: relative;
   margin: 30px 0 40px;
   padding: 40px;
-  display: grid;
-  grid-template-columns: 1.5fr 0.8fr;
-  gap: 32px;
-  align-items: start;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -137,19 +133,6 @@ h1, h2, h3, .logo, .stamp-val, .btn { font-family: "Oswald", "Golos Text", Arial
 .hero h1 { margin: 0 0 14px; font-weight: 500; font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.08; letter-spacing: 0.01em; max-width: 20ch; }
 .hero p { margin: 0 0 24px; color: var(--muted); max-width: 58ch; font-size: 1.02rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-
-.hero-stamp {
-  border: 2px solid var(--ink);
-  border-radius: 4px;
-  padding: 14px 16px;
-  background: var(--paper);
-  display: grid;
-  gap: 8px;
-}
-.stamp-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
-.stamp-row:last-child { border-bottom: 0; padding-bottom: 0; }
-.stamp-key { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.stamp-val { font-weight: 500; font-size: 1rem; text-align: right; }
 
 /* ---------- кнопки ---------- */
 .btn { display: inline-block; padding: 10px 20px; border-radius: 6px; font-weight: 500; font-size: 0.98rem; letter-spacing: 0.02em; text-decoration: none; border: 1px solid transparent; }
@@ -169,9 +152,9 @@ h2.section-title a:hover { color: var(--blue); }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; margin: 0 0 40px; }
 .card { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; background: var(--card); }
 .card:hover { border-color: var(--blue); }
-.card h2 { margin: 0; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 1.15rem; line-height: 1.25; letter-spacing: 0.01em; }
-.card h2 a { color: var(--ink); text-decoration: none; }
-.card h2 a:hover { color: var(--blue); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.card h2, .card h3 { margin: 0; font-family: "Oswald", sans-serif; font-weight: 500; font-size: 1.15rem; line-height: 1.25; letter-spacing: 0.01em; }
+.card h2 a, .card h3 a { color: var(--ink); text-decoration: none; }
+.card h2 a:hover, .card h3 a:hover { color: var(--blue); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .card p { margin: 0; font-size: 0.93rem; color: var(--muted); }
 
 .card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 28px; padding: 28px; }
@@ -224,6 +207,11 @@ h2.section-title a:hover { color: var(--blue); }
 .calc button:active { box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.25); }
 .calc-result { margin-top: 18px; padding: 14px 16px; background: var(--paper); border: 1px dashed var(--line); border-radius: 6px; }
 .calc-result strong { color: var(--blue-deep); }
+.calc-formula { margin: 10px 0 0; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 0.85rem; color: var(--muted); }
+.calc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.calc-actions button { margin-top: 0; padding: 9px 16px; font-size: 0.92rem; }
+.calc-actions button + button { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.calc-actions button + button:hover { border-color: var(--blue); color: var(--blue); background: transparent; }
 .calc-error { color: #b3261e; font-weight: 600; }
 @media (prefers-color-scheme: dark) { .calc-error { color: #f28b82; } }
 
@@ -244,8 +232,7 @@ h2.section-title a:hover { color: var(--blue); }
   .topbar-logo { font-family: "Oswald", sans-serif; font-weight: 600; font-size: 1.05rem; letter-spacing: 0.02em; color: var(--ink); text-decoration: none; }
   .burger { display: flex; }
   .sidebar-head .burger { display: none; }
-  .hero { grid-template-columns: 1fr; padding: 28px 22px; }
-  .hero-stamp { order: 2; }
+  .hero { padding: 28px 22px; }
   .card.featured { grid-template-columns: 1fr; }
   .card.featured .featured-side { border-left: 0; padding-left: 0; border-top: 1px dashed var(--line); padding-top: 14px; }
 }

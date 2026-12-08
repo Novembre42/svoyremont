@@ -3,6 +3,7 @@
   "use strict";
   var form = document.getElementById("plaster-form");
   if (!form) return;
+  CalcCore.actions(document.getElementById("plaster-calc"), form, document.getElementById("plaster-result"));
 
   function num(id) {
     var v = parseFloat(String(document.getElementById(id).value).replace(",", "."));
@@ -55,6 +56,10 @@
     out.innerHTML =
       "<p><strong>Площадь стен:</strong> " + fmt(area) + " м²</p>" +
       "<p><strong>Смеси с запасом 10%:</strong> " + fmt(mixture, 0) + " кг</p>" +
-      "<p><strong>Мешков по " + fmt(bag, 1) + " кг:</strong> " + bags.toLocaleString("ru-RU") + "</p>";
+      "<p><strong>Мешков по " + fmt(bag, 1) + " кг:</strong> " + bags.toLocaleString("ru-RU") + "</p>" +
+      '<p class="calc-formula">Формула: S = 2×(L+W)×H − проёмы = ' + fmt(area) +
+      " м²; смесь = S × (толщина ÷ 10) × расход × 1,1 = " + fmt(mixture, 0) +
+      " кг; мешки = округление вверх(смесь ÷ фасовка) = " + bags +
+      ". Допущения: запас 10% на потери при замесе; расход и фасовка берутся с упаковки смеси.</p>";
   });
 })();

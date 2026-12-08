@@ -3,6 +3,7 @@
   "use strict";
   var form = document.getElementById("wallpaper-form");
   if (!form) return;
+  CalcCore.actions(document.getElementById("wallpaper-calc"), form, document.getElementById("wallpaper-result"));
 
   function num(id) {
     var v = parseFloat(String(document.getElementById(id).value).replace(",", "."));
@@ -58,6 +59,12 @@
       "<p><strong>Периметр комнаты:</strong> " + fmt(perimeter) + " м</p>" +
       "<p><strong>Полос с запасом 10%:</strong> " + strips.toLocaleString("ru-RU") + " шт. (высота полосы " + fmt(drop, 2) + " м)</p>" +
       "<p><strong>Полос в рулоне:</strong> " + stripsPerRoll.toLocaleString("ru-RU") + "</p>" +
-      "<p><strong>Рулонов:</strong> " + rolls.toLocaleString("ru-RU") + "</p>";
+      "<p><strong>Рулонов:</strong> " + rolls.toLocaleString("ru-RU") + "</p>" +
+      '<p class="calc-formula">Формула: P = 2×(L+W) = ' + fmt(perimeter) +
+      " м; полосы = округление вверх(P ÷ ширина рулона × 1,1) = " + strips +
+      " шт.; высота полосы = H + 0,1 м + раппор = " + fmt(drop, 2) +
+      " м; полос в рулоне = floor(длина рулона ÷ высота полосы) = " + stripsPerRoll +
+      "; рулоны = округление вверх(полосы ÷ полос в рулоне) = " + rolls +
+      ". Допущения: запас 10% на подгонку и косяки; припуск на подрезку 10 см.</p>";
   });
 })();

@@ -3,6 +3,7 @@
   "use strict";
   var form = document.getElementById("laminate-calc");
   if (!form) return;
+  CalcCore.actions(form.parentNode, form, document.getElementById("laminate-result"));
 
   function num(id) {
     var v = parseFloat(String(document.getElementById(id).value).replace(",", "."));
@@ -64,6 +65,10 @@
     } else if (rollL !== null || rollW !== null) {
       html += '<p class="calc-error">Для расчёта подложки укажите и длину, и ширину рулона — либо оставьте оба поля пустыми.</p>';
     }
+    html += '<p class="calc-formula">Формула: S = L×W = ' + fmt(area) +
+      " м²; планок = округление вверх(S ÷ площадь планки × (1 + запас%)) = " + planksNeed.toLocaleString("ru-RU") +
+      " шт.; упаковки = округление вверх(планок ÷ планок в упак.) = " + packs.toLocaleString("ru-RU") +
+      ". Допущения: запас задаёте вы; подложка считается с нахлёстом 5 см.</p>";
     out.innerHTML = html;
   }
 
