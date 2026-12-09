@@ -108,7 +108,7 @@
     if (walls === "paint") {
       stages.push({ t: "Покраска стен", x: "Грунт, два слоя валиком мокрым по мокрому, второй слой перпендикулярно первому.", l: [{ h: A.paint, s: "Как выбрать и покрасить стены" }] });
     } else if (walls === "wallpaper") {
-      stages.push({ t: "Поклейка обоев", x: "Клей на стену или полосы по инструкции, стыки резать по шаблону, разглаживать от центра.", l: [{ h: A.calcWallpaper + qs({ L: L, W: W, H: H }), s: "Калькулятор обоев с вашими размерами" }] });
+      stages.push({ t: "Поклейка обоев", x: "Клей на стену или полосы по инструкции, стыки резать по шаблону, разглаживать от центра.", l: [{ h: A.calcWallpaper + qs({ L: L, W: W, H: H, FLOOR: floor, CEIL: ceiling, OPEN: OPEN, DOORS: DOORS }), s: "Калькулятор обоев с вашими размерами" }] });
     } else if (walls === "tile") {
       stages.push({ t: "Укладка плитки на стены", x: "Разметка, клей на гребёнку, уровень и СВП, затирка после схватывания клея.", l: [{ h: A.tile, s: "Укладка плитки пошагово" }, { h: A.calcTileLayout, s: "Калькулятор раскладки" }] });
     }
@@ -138,7 +138,7 @@
     links.push({ h: A.calcShopping + qs({ L: L, W: W, H: H, OPEN: OPEN, DOORS: DOORS, WALLS: walls, FLOOR: floor, CEIL: ceiling }), s: "Смета покупок по комнате", primary: true });
     if (needsPlaster) links.push({ h: A.calcPlaster + qs({ L: L, W: W, H: H, OPEN: OPEN, TH: 15 }), s: "Смесь для штукатурки" });
     if (floor === "laminate") links.push({ h: A.calcLaminate + qs({ L: L, W: W }), s: "Ламинат и подложка" });
-    if (walls === "wallpaper" || ceiling === "wallpaper") links.push({ h: A.calcWallpaper + qs({ L: L, W: W, H: H }), s: "Обои" });
+    if (walls === "wallpaper") links.push({ h: A.calcWallpaper + qs({ L: L, W: W, H: H, FLOOR: floor, CEIL: ceiling, OPEN: OPEN, DOORS: DOORS }), s: "Обои" });
     if (hasTile) links.push({ h: A.calcTileLayout, s: "Раскладка плитки" });
 
     var html = '<ol class="ra-stages">' + stages.map(function (st) {

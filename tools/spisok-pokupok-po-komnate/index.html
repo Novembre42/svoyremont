@@ -74,13 +74,13 @@
 <div class="calc" id="shopping-calc">
   <form id="shopping-form" onsubmit="return false;">
     <label for="sh-length">Длина комнаты, м</label>
-    <input type="number" id="sh-length" step="0.01" min="0.5" max="30" placeholder="например, 4.2" required>
+    <input type="number" id="sh-length" step="0.01" min="0.5" max="100" placeholder="например, 4.2" required>
 
     <label for="sh-width">Ширина комнаты, м</label>
-    <input type="number" id="sh-width" step="0.01" min="0.5" max="30" placeholder="например, 3.5" required>
+    <input type="number" id="sh-width" step="0.01" min="0.5" max="100" placeholder="например, 3.5" required>
 
     <label for="sh-height">Высота стен, м</label>
-    <input type="number" id="sh-height" step="0.01" min="1" max="6" value="2.7" required>
+    <input type="number" id="sh-height" step="0.01" min="1" max="10" value="2.7" required>
 
     <label for="sh-openings">Площади проёмов, м² (необязательно)</label>
     <input type="number" id="sh-openings" step="0.1" min="0" placeholder="например, 4.8">
@@ -129,9 +129,10 @@
 </ul>
 <p>Связанные материалы: <a href="/articles/smeta-remonta-kvartiry-iz-chego-skladyvaetsya-stoimost-i-gde-pereplata/">смета ремонта квартиры</a>, <a href="/articles/shpaklevka-sten-svoimi-rukami/">шпаклёвка стен</a> и <a href="/articles/vybrat-laminate-dlya-kvartiry/">выбор ламината</a>.</p>
 <script src="/js/calc-core.js"></script>
+<script src="/js/wallpaper-math.js"></script>
 <script src="/js/shopping-list-calculator.js"></script>
   </div>
-  <div class="chain chain-end"><b>Дальше по плану:</b> <a href="/tools/pomoshchnik-po-pomeshchenyu/">профиль комнаты</a><span class="arr">→</span><a href="/tools/pomoshchnik-po-pomeshchenyu/">план работ</a><span class="arr">→</span><a href="/category/kalkulyatory/">расчёт</a><span class="arr">→</span><a href="/tools/spisok-pokupok-po-komnate/">список покупок</a><span class="arr">→</span><a href="/products/">смета CSV</a></div>
+  <div class="chain chain-end"><b>Дальше по плану:</b> <a href="/tools/pomoshchnik-po-pomeshchenyu/">профиль комнаты</a><span class="arr">→</span><a href="/tools/pomoshchnik-po-pomeshchenyu/">план работ</a><span class="arr">→</span><a href="/category/kalkulyatory/">расчёт</a><span class="arr">→</span><a href="/tools/spisok-pokupok-po-komnate/">список покупок</a><span class="arr">→</span><a href="/products/">шаблоны смет</a></div>
   <p class="tags">Теги: <span>смета</span> · <span>материалы</span> · <span>список покупок</span> · <span>ремонт</span></p>
   <h2>Читайте также</h2><ul class="related"><li><a href="/articles/na-chem-mozhno-sekonomit-v-remonte-bez-poteri-kachestva/">На чем можно сэкономить в ремонте без потери качества</a></li><li><a href="/articles/plan-remonta-s-nulya-etapy-byudzhet-i-poryadok-rabot-po-pomescheniyu/">План ремонта с нуля: этапы, бюджет и порядок работ по помещению</a></li><li><a href="/articles/chem-pokrast-derevo-v-kvartire/">Чем покрасить дерево в квартире: составы, грунт, расход</a></li></ul>
 </article>

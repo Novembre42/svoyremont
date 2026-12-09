@@ -6,6 +6,8 @@
   if (!form) return;
   CalcCore.actions(document.getElementById("shopping-calc"), form, document.getElementById("shopping-result"), "shopping");
 
+  var params = new URLSearchParams(window.location.search);
+  var wallpaper = params.get("WP") === "1" ? WallpaperMath.fromQuery(params) : null;
   function num(id) {
     var v = parseFloat(String(document.getElementById(id).value).replace(",", "."));
     return isNaN(v) ? null : v;
@@ -53,9 +55,9 @@
 
     var errors = [];
     var checks = [
-      ["Длина комнаты", L, 0.5, 30],
-      ["Ширина комнаты", W, 0.5, 30],
-      ["Высота стен", H, 1, 6],
+      ["Длина комнаты", L, 0.5, 100],
+      ["Ширина комнаты", W, 0.5, 100],
+      ["Высота стен", H, 1, 10],
       ["Количество дверей", doors, 0, 10]
     ];
     checks.forEach(function (c) {
@@ -98,8 +100,18 @@
     } else if (walls === "wallpaper") {
       wallItems.push("Грунтовка: " + fmt(sWalls * RATE.primer) + " л");
       wallItems.push("Шпаклёвка (1 слой): " + fmt(sWalls * RATE.puttyWall1, 0) + " кг");
-      wallItems.push("Обои (рулон 1,06×10 м, +10%): " + ceil(sWalls * RATE.rollWaste / RATE.rollArea) + " рулонов");
-      wallItems.push("Клей для обоев: " + fmt(ceil(sWalls * RATE.rollWaste / RATE.rollArea) * 0.1) + " кг");
+      var wp = wallpaper && [L, W, H].every(function (v, i) { return v === wallpaper[["L", "W", "H"][i]]; })
+        ? WallpaperMath.calculate(wallpaper) : null;
+      var back = new URLSearchParams({ L: L, W: W, H: H, FLOOR: floor, CEIL: ceiling, OPEN: openings, DOORS: doors });
+      if (wallpaper) ["RW", "RL", "REP", "TRIM", "RES"].forEach(function (k) {
+        if (Number.isFinite(wallpaper[k])) back.set(k, wallpaper[k]);
+      });
+      var link = '<a href="/tools/kalkulyator-rashoda-oboev/?' + back.toString().replace(/&/g, "&amp;") + '">';
+      wallItems.push(wp && !wp.error
+        ? "<strong>Обои: " + wp.rolls + " рул.</strong> (" + fmt(wallpaper.RW, 2) + " × " + fmt(wallpaper.RL, 2) +
+          " м, запас " + wallpaper.RES + "%; проёмы не вычитались). " + link + "Проверить раскрой</a>"
+        : link + "Рассчитать рулоны по размерам и раппорту</a>");
+      wallItems.push("Клей для обоев: подберите по типу обоев и расходу на упаковке на " + fmt(sWalls) + " м².");
     } else if (walls === "tile") {
       wallItems.push("Грунтовка: " + fmt(sWalls * RATE.primer) + " л");
       wallItems.push("Плитка (с запасом 10%): " + fmt(sWalls * RATE.tileWaste) + " м²");
@@ -144,9 +156,13 @@
     if (primer > 0) html += "<p><strong>Общий грунт по комнате:</strong> ≈ " + fmt(primer) + " л (учтён в позициях выше)</p>";
 
     html += '<p class="calc-formula">Формула: стены = 2×(L+W)×H − проёмы = ' + fmt(sWalls) + " м²; пол и потолок = L×W = " + fmt(sFloor) +
-      " м². Расходы: грунт 0,15 л/м²; шпаклёвка 1,2/0,8 кг/м² (стены) и 1 кг/м² (пол); краска 0,2 л/м²; штукатурка 12,75/8,5 кг/м²; клей 4 кг/м²; затирка 0,5 кг/м²; обои — рулоны 10,05 м² с запасом 10%; плинтус = периметр − 0,9 м на дверь. Допущения: типичные паспортные расходы; проверьте упаковки конкретных материалов и покупайте одной партией.</p>";
+      " м². Расходы: грунт 0,15 л/м²; шпаклёвка 1,2/0,8 кг/м² (стены) и 1 кг/м² (пол); краска 0,2 л/м²; штукатурка 12,75/8,5 кг/м²; клей 4 кг/м²; затирка 0,5 кг/м²; обои на потолок — ориентир по площади, с запасом 10%; плинтус = периметр − 0,9 м на дверь. Допущения: типичные паспортные расходы; проверьте упаковки конкретных материалов и покупайте одной партией.</p>";
 
     out.innerHTML = html;
+  });
+
+  form.addEventListener("input", function () {
+    document.getElementById("shopping-result").textContent = "Параметры изменились. Нажмите «Рассчитать».";
   });
 
   // Предзаполнение из URL (помощник по помещению): после подстановки считаем сразу.

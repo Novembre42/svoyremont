@@ -1,75 +1,89 @@
-/* Калькулятор расхода обоев с учётом раппора. Без зависимостей. */
+/* Wall wallpaper: room dimensions → strips → shopping list. */
 (function () {
   "use strict";
   var form = document.getElementById("wallpaper-form");
   if (!form) return;
-  CalcCore.actions(document.getElementById("wallpaper-calc"), form, document.getElementById("wallpaper-result"), "wallpaper");
+  var out = document.getElementById("wallpaper-result");
+  var next = document.getElementById("wallpaper-next");
+  var plan = document.getElementById("wallpaper-plan");
+  var rows = document.getElementById("wallpaper-plan-rows");
+  var initial = out.textContent.trim();
+  var map = { "wp-length": "L", "wp-width": "W", "wp-height": "H", "wp-roll-width": "RW",
+    "wp-roll-length": "RL", "wp-repeat": "REP", "wp-trim": "TRIM", "wp-reserve": "RES" };
+  var fmt = CalcCore.fmt;
+  CalcCore.actions(document.getElementById("wallpaper-calc"), form, out, "wallpaper");
 
-  function num(id) {
-    var v = parseFloat(String(document.getElementById(id).value).replace(",", "."));
-    return isNaN(v) ? null : v;
+  function clear() {
+    next.hidden = true;
+    next.removeAttribute("href");
+    out.textContent = initial;
+    plan.hidden = true;
+    rows.replaceChildren();
   }
-  function fmt(n, d) {
-    return n.toLocaleString("ru-RU", { maximumFractionDigits: d === undefined ? 1 : d });
+  function renderPlan(p, r) {
+    var total = Math.round(p.RL * 100);
+    rows.innerHTML = WallpaperMath.cuttingPlan(p, r).map(function (row) {
+      var name = row.first === row.last ? "Рулон " + row.first : "Рулоны " + row.first + "–" + row.last;
+      function segment(type, cm) {
+        return cm ? '<span class="wp-segment-' + type + '" style="flex-grow:' + cm + '"></span>' : "";
+      }
+      return '<li><strong>' + name + '</strong>' +
+        '<div class="wp-ribbon" aria-hidden="true">' + segment("wall", row.wallCm) +
+        segment("spare", row.spareCm) + segment("left", row.leftCm) + '</div>' +
+        '<span class="wp-row-info">' + (row.first !== row.last ? "В каждом: " : "") +
+        "на стены — " + row.wall + " шт. · в запас — " + row.spare +
+        " шт. · остаток — " + fmt(row.leftCm / 100, 2) + " м из " + fmt(total / 100, 2) + " м</span></li>";
+    }).join("");
+    plan.hidden = false;
   }
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var out = document.getElementById("wallpaper-result");
-    var length = num("wp-length");
-    var width = num("wp-width");
-    var height = num("wp-height");
-    var rollW = num("wp-roll-width");
-    var rollL = num("wp-roll-length");
-    var repeat = num("wp-repeat");
-
-    var errors = [];
-    var checks = [
-      ["Длина комнаты", length, 0.5, 100],
-      ["Ширина комнаты", width, 0.5, 100],
-      ["Высота стен", height, 1, 10],
-      ["Ширина рулона", rollW, 0.1, 5],
-      ["Длина рулона", rollL, 0.5, 100]
-    ];
-    checks.forEach(function (c) {
-      if (c[1] === null) errors.push("Укажите: " + c[0]);
-      else if (c[1] < c[2] || c[1] > c[3]) errors.push(c[0] + ": от " + c[2] + " до " + c[3]);
+  function render() {
+    clear();
+    var params = new URLSearchParams();
+    Object.keys(map).forEach(function (id) { params.set(map[id], document.getElementById(id).value); });
+    var p = WallpaperMath.fromQuery(params);
+    var r = WallpaperMath.calculate(p);
+    if (r.error) {
+      var error = document.createElement("p");
+      error.className = "calc-error";
+      error.textContent = r.error;
+      out.replaceChildren(error);
+      return;
+    }
+    out.innerHTML = '<p class="wallpaper-total"><strong>' + r.rolls + ' рул.</strong> обоев к покупке</p>' +
+      "<p>Периметр: " + fmt(r.perimeter, 2) + " м · Полосы: " + r.strips + " без запаса, " +
+      r.withReserve + " с запасом · Из рулона: " + r.perRoll + " шт.</p>" +
+      '<p class="calc-formula">Высота с подрезкой: ' + fmt(r.blank, 2) +
+      " м. Шаг раскроя с учётом прямой стыковки: " + fmt(r.drop, 2) +
+      " м. Делим " + r.withReserve + " на " + r.perRoll + " и округляем вверх.</p>";
+    params.set("WP", "1");
+    params.set("WALLS", "wallpaper");
+    ["FLOOR", "CEIL", "OPEN", "DOORS"].forEach(function (key) {
+      var v = new URLSearchParams(window.location.search).get(key);
+      if (v !== null) params.set(key, v);
     });
-    if (repeat === null || repeat < 0 || repeat > 200) errors.push("Раппор: от 0 до 200 см");
+    next.href = "/tools/spisok-pokupok-po-komnate/?" + params;
+    next.hidden = false;
+    renderPlan(p, r);
+  }
 
-    if (errors.length) {
-      out.innerHTML = '<p class="calc-error">Проверьте ввод: ' + errors.join("; ") + ".</p>";
-      return;
-    }
-
-    var perimeter = 2 * (length + width);
-    var strips = Math.ceil(perimeter / rollW);
-    strips = Math.ceil(strips * 1.1); // +10% на подгонку и косяки
-
-    var trim = 0.10; // припуск на подрезку сверху и снизу
-    var drop = height + trim + repeat / 100;
-    var stripsPerRoll = Math.floor(rollL / drop);
-    if (stripsPerRoll < 1) {
-      out.innerHTML = '<p class="calc-error">Длины рулона не хватает даже на одну полосу при такой высоте — проверьте параметры.</p>';
-      return;
-    }
-    var rolls = Math.ceil(strips / stripsPerRoll);
-
-    out.innerHTML =
-      "<p><strong>Периметр комнаты:</strong> " + fmt(perimeter) + " м</p>" +
-      "<p><strong>Полос с запасом 10%:</strong> " + strips.toLocaleString("ru-RU") + " шт. (высота полосы " + fmt(drop, 2) + " м)</p>" +
-      "<p><strong>Полос в рулоне:</strong> " + stripsPerRoll.toLocaleString("ru-RU") + "</p>" +
-      "<p><strong>Рулонов:</strong> " + rolls.toLocaleString("ru-RU") + "</p>" +
-      '<p class="calc-formula">Формула: P = 2×(L+W) = ' + fmt(perimeter) +
-      " м; полосы = округление вверх(P ÷ ширина рулона × 1,1) = " + strips +
-      " шт.; высота полосы = H + 0,1 м + раппор = " + fmt(drop, 2) +
-      " м; полос в рулоне = floor(длина рулона ÷ высота полосы) = " + stripsPerRoll +
-      "; рулоны = округление вверх(полосы ÷ полос в рулоне) = " + rolls +
-      ". Допущения: запас 10% на подгонку и косяки; припуск на подрезку 10 см.</p>";
+  form.addEventListener("submit", function (e) { e.preventDefault(); render(); });
+  form.addEventListener("input", clear);
+  form.addEventListener("reset", clear);
+  document.querySelectorAll("[data-wp-width]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      document.getElementById("wp-roll-width").value = button.dataset.wpWidth;
+      document.getElementById("wp-roll-length").value = "10.05";
+      clear();
+    });
   });
-
-  // Предзаполнение из URL (помощник по помещению): после подстановки считаем сразу.
-  if (CalcCore.prefill({ "wp-length": "L", "wp-width": "W", "wp-height": "H", "wp-roll-width": "RW", "wp-roll-length": "RL", "wp-repeat": "REP" })) {
-    form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+  document.getElementById("wp-example").addEventListener("click", function () {
+    var example = ["4", "3.5", "2.6", "0.53", "10.05", "0", "10", "0"];
+    Object.keys(map).forEach(function (id, i) { document.getElementById(id).value = example[i]; });
+    form.requestSubmit();
+  });
+  if (CalcCore.prefill(map)) {
+    // Roll dimensions may not be known yet when arriving from the room assistant.
+    if (form.checkValidity()) form.requestSubmit();
   }
 })();
