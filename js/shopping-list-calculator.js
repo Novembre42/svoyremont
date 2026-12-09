@@ -4,7 +4,7 @@
   "use strict";
   var form = document.getElementById("shopping-form");
   if (!form) return;
-  CalcCore.actions(document.getElementById("shopping-calc"), form, document.getElementById("shopping-result"));
+  CalcCore.actions(document.getElementById("shopping-calc"), form, document.getElementById("shopping-result"), "shopping");
 
   function num(id) {
     var v = parseFloat(String(document.getElementById(id).value).replace(",", "."));
@@ -148,4 +148,9 @@
 
     out.innerHTML = html;
   });
+
+  // Предзаполнение из URL (помощник по помещению): после подстановки считаем сразу.
+  if (CalcCore.prefill({ "sh-length": "L", "sh-width": "W", "sh-height": "H", "sh-openings": "OPEN", "sh-doors": "DOORS", "sh-walls": "WALLS", "sh-floor": "FLOOR", "sh-ceiling": "CEIL" })) {
+    form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+  }
 })();

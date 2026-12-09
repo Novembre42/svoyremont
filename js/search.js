@@ -8,6 +8,7 @@
 
   var index = null;
   var timer = null;
+  var lastGoal = "";
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -79,6 +80,11 @@
       return;
     }
     status.textContent = "Найдено: " + hits.length + ".";
+    var goalKey = tokens.join(" ");
+    if (window.SRTrack && goalKey !== lastGoal) {
+      lastGoal = goalKey;
+      window.SRTrack("search_use");
+    }
     list.innerHTML = hits.map(function (h) {
       var it = h[1];
       return "<li><h2><a href=\"" + esc(it.url) + "\">" + esc(it.title) + "</a></h2>" +

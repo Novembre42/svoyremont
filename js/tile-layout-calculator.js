@@ -4,7 +4,7 @@
   "use strict";
   var form = document.getElementById("tile-layout-form");
   if (!form) return;
-  CalcCore.actions(document.getElementById("tile-layout-calc"), form, document.getElementById("tile-layout-result"));
+  CalcCore.actions(document.getElementById("tile-layout-calc"), form, document.getElementById("tile-layout-result"), "tile");
 
   function num(id) {
     var v = parseFloat(String(document.getElementById(id).value).replace(",", "."));
@@ -150,4 +150,9 @@
       preview.hidden = false;
     }
   });
+
+  // Предзаполнение из URL (помощник по помещению): после подстановки считаем сразу.
+  if (CalcCore.prefill({ "tl-length": "L", "tl-height": "H", "tl-tile-w": "TW", "tl-tile-h": "TH", "tl-grout": "G", "tl-pattern": "PAT" })) {
+    form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+  }
 })();

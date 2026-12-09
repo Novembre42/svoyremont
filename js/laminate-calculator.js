@@ -1,9 +1,10 @@
 /* Калькулятор расхода ламината и подложки. Без зависимостей. */
 (function () {
   "use strict";
-  var form = document.getElementById("laminate-calc");
-  if (!form) return;
-  CalcCore.actions(form.parentNode, form, document.getElementById("laminate-result"));
+  var wrap = document.getElementById("laminate-calc");
+  if (!wrap) return;
+  var form = wrap.querySelector("form") || wrap;
+  CalcCore.actions(wrap, form, document.getElementById("laminate-result"), "laminate");
 
   function num(id) {
     var v = parseFloat(String(document.getElementById(id).value).replace(",", "."));
@@ -76,4 +77,9 @@
     e.preventDefault();
     calc();
   });
+
+  // Предзаполнение из URL (помощник по помещению): после подстановки считаем сразу.
+  if (CalcCore.prefill({ "calc-length": "L", "calc-width": "W", "calc-plank-length": "PW", "calc-plank-width": "PH", "calc-per-pack": "PACK", "calc-waste": "WASTE" })) {
+    form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+  }
 })();

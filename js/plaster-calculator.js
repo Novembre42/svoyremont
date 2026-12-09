@@ -3,7 +3,7 @@
   "use strict";
   var form = document.getElementById("plaster-form");
   if (!form) return;
-  CalcCore.actions(document.getElementById("plaster-calc"), form, document.getElementById("plaster-result"));
+  CalcCore.actions(document.getElementById("plaster-calc"), form, document.getElementById("plaster-result"), "plaster");
 
   function num(id) {
     var v = parseFloat(String(document.getElementById(id).value).replace(",", "."));
@@ -62,4 +62,9 @@
       " кг; мешки = округление вверх(смесь ÷ фасовка) = " + bags +
       ". Допущения: запас 10% на потери при замесе; расход и фасовка берутся с упаковки смеси.</p>";
   });
+
+  // Предзаполнение из URL (помощник по помещению): после подстановки считаем сразу.
+  if (CalcCore.prefill({ "pl-length": "L", "pl-width": "W", "pl-height": "H", "pl-openings": "OPEN", "pl-thickness": "TH", "pl-rate": "RATE", "pl-bag": "BAG" })) {
+    form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+  }
 })();

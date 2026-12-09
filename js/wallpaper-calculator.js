@@ -3,7 +3,7 @@
   "use strict";
   var form = document.getElementById("wallpaper-form");
   if (!form) return;
-  CalcCore.actions(document.getElementById("wallpaper-calc"), form, document.getElementById("wallpaper-result"));
+  CalcCore.actions(document.getElementById("wallpaper-calc"), form, document.getElementById("wallpaper-result"), "wallpaper");
 
   function num(id) {
     var v = parseFloat(String(document.getElementById(id).value).replace(",", "."));
@@ -67,4 +67,9 @@
       "; рулоны = округление вверх(полосы ÷ полос в рулоне) = " + rolls +
       ". Допущения: запас 10% на подгонку и косяки; припуск на подрезку 10 см.</p>";
   });
+
+  // Предзаполнение из URL (помощник по помещению): после подстановки считаем сразу.
+  if (CalcCore.prefill({ "wp-length": "L", "wp-width": "W", "wp-height": "H", "wp-roll-width": "RW", "wp-roll-length": "RL", "wp-repeat": "REP" })) {
+    form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+  }
 })();
